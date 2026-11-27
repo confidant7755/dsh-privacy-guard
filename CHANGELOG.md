@@ -1,5 +1,9 @@
 # 更新日志
 
+## v0.5.1
+
+- 修复：`checkUpdate()` 没有把 `assetUrl` 放进返回值，插件里的「更新到 vX.Y.Z」实际拿到 `undefined` 地址，下载必然失败（curl 报 `(52) Empty reply from server`）。现在检查结果带 `assetUrl` / `assetName`，下载前还会校验地址形态。
+
 ## v0.5.0
 
 - 新增：更新下载支持代理 —— 控制文件 `~/.dsh/privacy-guard.control.json` 的 `updateProxy`（或环境变量 `DSH_PRIVACY_GUARD_PROXY` / `HTTPS_PROXY` / `ALL_PROXY`）可以是 `socks5h://host:port` 或 `http://host:port`；有代理时下载 Release 产物与查询 latest 都走 `curl --proxy`，解决「api.github.com 能通、github.com 资产域名不通」时更新按钮必然失败的问题。
