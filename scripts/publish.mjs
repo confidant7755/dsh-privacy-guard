@@ -230,8 +230,17 @@ async function uploadAsset(release, file) {
   console.log('Release 产物：' + asset.browser_download_url);
 }
 
-async function makeRelease(commitSha) {
-  const version = pkg.version;
+/** 取 CHANGELOG 里某个版本的条目，用作 Release 说明 */
+function changelogFor(version) {
+  try {
+    const text = readFileSync(join(ROOT, 'CHANGELOG.md'), 'utf8');
+    const re = new RegExp('## v?' + version.replace(/\./g, '\\.') + '[^\\n]*\\n([\\s\\S]*?)(?=\\n## v?|$)');
+    const m = re.exec(text);
+    return m ? m[1].trim().slice(0, 5000) : '';
+  } catch { return ''; }
+}
+
+async function makeRelease(commitSha, version) {
   const tag = 'v' + version;
   try {
     await api('/repos/' + slug + '/git/ref/tags/' + tag);
@@ -248,7 +257,7 @@ async function makeRelease(commitSha) {
     body: JSON.stringify({
       tag_name: tag,
       name: tag,
-      body: '见 CHANGELOG.md',
+      body: changelogFor(version) || '见 CHANGELOG.md',
       draft: false,
       prerelease: false,
     }),
@@ -284,11 +293,12 @@ const main = async () => {
     version = bumpVersion(releaseKind);
     const raw = readFileSync(PKG_FILE, 'utf8').replace(/"version":\s*"[^"]+"/, '"version": "' + version + '"');
     writeFileSync(PKG_FILE, raw, 'utf8');
+    pkg.version = version;
     console.log('版本号 → ' + version);
   }
 
   const { commitSha } = await syncTree(releaseKind !== undefined ? 'chore(release): v' + version : 'sync: ' + new Date().toISOString().slice(0, 16));
-  if (releaseKind !== undefined) await makeRelease(commitSha);
+  if (releaseKind !== undefined) await makeRelease(commitSha, version);
 };
 
 main().catch((error) => fail(String(error && error.message || error)));
