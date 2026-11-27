@@ -1,5 +1,10 @@
 # 更新日志
 
+## v0.5.0
+
+- 新增：更新下载支持代理 —— 控制文件 `~/.dsh/privacy-guard.control.json` 的 `updateProxy`（或环境变量 `DSH_PRIVACY_GUARD_PROXY` / `HTTPS_PROXY` / `ALL_PROXY`）可以是 `socks5h://host:port` 或 `http://host:port`；有代理时下载 Release 产物与查询 latest 都走 `curl --proxy`，解决「api.github.com 能通、github.com 资产域名不通」时更新按钮必然失败的问题。
+- 新增：`GET /api/privacy-guard/update` 返回的 `assetReady` 之外，`applyUpdate` 结果带 `via` 字段（`curl+proxy` / `fetch`），排查时能直接看出走的哪条链路。
+
 ## v0.4.1
 
 - 修复：并发会话脱敏口径串味 —— 守卫把每个请求生效的 `privmask` 配置以 Symbol 键挂到请求对象上，privmask 按请求构建/缓存脱敏引擎（Map 上限 32），不再依赖模块级共享配置；同一进程内「标准」与「渗透测试」等会话并发时，标准会话的凭据不会再被按放行配置原样发出，反向也不会过度脱敏。

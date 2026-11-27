@@ -166,14 +166,6 @@ async function syncTree(message) {
   const tree = await api('/repos/' + slug + '/git/trees', {
     method: 'POST',
     body: JSON.stringify(baseTree ? { base_tree: baseTree, tree: blobs } : { tree: blobs }),
-  }).catch((error) => {
-    if (process.env.PUBLISH_DEBUG) {
-      console.error('debug: baseTree=' + baseTree + ' blobs=' + blobs.length);
-      console.error('debug: first=' + JSON.stringify(blobs[0]));
-      console.error('debug: bad=' + JSON.stringify(blobs.filter((b) => !b.sha || String(b.sha).length !== 40)));
-      console.error('debug: body=' + JSON.stringify(error.body).slice(0, 500));
-    }
-    throw error;
   });
   if (baseTree && baseTree === tree.sha) {
     console.log('内容没有变化，跳过提交');

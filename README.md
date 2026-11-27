@@ -154,3 +154,24 @@ node scripts/release.mjs patch "修复 xxx"   # 或 minor / major / 1.2.3
 用户端「检查更新」立刻能看到新版本。
 
 只 `git push` 不打 tag 时只跑 `.github/workflows/ci.yml`（全文件 `node --check` + `npm pack --dry-run`），不会发版。
+
+### 机器上没有 git（纯 REST API 发版）
+
+```bash
+node scripts/publish.mjs                        # 只同步：把当前目录推成 main 的最新提交
+node scripts/publish.mjs --release patch "说明"  # 同步 + 升版本 + 打 tag + 发 Release（带 tgz）
+node scripts/publish.mjs --pack-only            # 只打本地 tgz，验证 files 字段
+```
+
+token 按 `GITHUB_TOKEN` → `GH_TOKEN` → `--token` → `~/.dsh/github-token` 的顺序读，不进仓库。
+classic PAT 至少勾 `repo`；要推 `.github/workflows/**` 还必须勾 `workflow`，否则 Git Data API 会返回 404。
+首次运行会自动建仓库（需要 Administration 权限）。
+
+### 网络受限（需要代理）
+
+国内常见情况是 `api.github.com` 直通、`github.com` 与资产域名被墙，表现为「检查更新能拿到版本号，但一更新就卡住/失败」。给下载配代理即可：
+
+- `~/.dsh/privacy-guard.control.json` 里加 `"updateProxy": "socks5h://192.168.31.111:7898"`（也可以是 `http://host:port`）；
+- 或环境变量 `DSH_PRIVACY_GUARD_PROXY` / `HTTPS_PROXY` / `ALL_PROXY`。
+
+配了代理时，查 latest 与下载 tgz 都走 `curl --proxy`（`applyUpdate` 返回的 `via` 字段会写明 `curl+proxy` 或 `fetch`）。

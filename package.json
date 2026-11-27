@@ -1,6 +1,6 @@
 {
   "name": "dsh-privacy-guard",
-  "version": "0.4.1",
+  "version": "0.5.0",
   "description": "DSH 统一隐私守卫：图片本地 OCR、凭据出站审计/拦截、内置 privmask 脱敏引擎；配置界面在 DSH 设置 → 隐私守卫；内置命名预设（含渗透测试/代理审计/逆向分析）+ 按会话覆盖；支持从 GitHub Releases 检查更新并一键升级。",
   "type": "module",
   "main": "./index.js",
