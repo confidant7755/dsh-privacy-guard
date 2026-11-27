@@ -91,36 +91,26 @@ chip 取会话号的顺序：slot 注入的 `sessionId` → `uiSession` 适配�
 - 占位符文本固定为 `[REDACTED_<类别>_<序号>]`，不可改名（除非改 `vendor/privmask/lib/engine.js`）；
 - Windows 下 `file-text.py` 需要 Python 3：配置里显式写 `fileTextCommand: python3`，否则探测会命中旧的 Python 2.7。
 
-## 升级到 0.3.5 的变化
+## 版本变化
 
-- 「关闭守卫」预设同时设置 `privmask.enabled: false`：守卫与脱敏引擎一起停（此前只停守卫，privmask 仍在打码）；
-- 想「不拦截但仍脱敏」用「宽松」（shadow + blockOn 空），想彻底不碰内容才用「关闭守卫」；
-- 策略表下新增「各预设下 privmask 与词表生效情况」矩阵。
+### v0.5.1
+- 修复「更新到 vX.Y.Z」拿不到下载地址：`checkUpdate()` 漏了 `assetUrl`，curl 报 `(52) Empty reply from server`。
 
-## 升级到 0.3.4 的变化
+### v0.5.0
+- 下载 tgz 与查询 latest 支持代理（`updateProxy` / `DSH_PRIVACY_GUARD_PROXY` / `HTTPS_PROXY`），`applyUpdate()` 返回 `via` 说明走的是 `curl+proxy` 还是 `fetch`。
 
-- 移除 New Session 行（`conversation.hero.options`）的策略 chip，只保留 composer 工具行左侧一枚；
-- 新增 3 个网络安全工作预设：**渗透测试**、**代理审计**、**逆向分析**（见上文策略表），内置预设总数 4 → 7；
-- 客户端 UI 改动仍需重启 DSH 才生效。
+### v0.4.x
+- 设置页新增「插件更新」卡：检查更新、两步确认、整目录备份后覆盖（0.4.0 / 0.4.1）；
+- 修复 `tool-addition` / `tool-removal` 上下文注入块被当成未知非文本块拦截；
+- 修复会话级「关闭守卫」不生效（守卫层判断的是静态 `enabled`，忽略会话覆盖）；
+- 拦截提示改为读取当前策略，不再硬编码 `nonTextPolicy=block`。
 
-## 升级到 0.3.1 的变化
-
-- 内置 4 个命名预设（严格 / 标准 / 宽松 / 关闭守卫），开箱可用、不可覆盖或删除；
-- composer 工具行与 New Session 行新增「本会话策略」chip，直接切换本会话的预设覆盖（走 `/api/privacy-guard/policy` 的 `set-override` / `clear-override`）；
-- 设置页的预设列表标出「内置」并隐藏删除按钮。
-
-## 升级到 0.3.0 的变化
-
-- 新增命名预设 + 按会话覆盖（策略文件 `~/.dsh/privacy-guard.policy.json`）；
-- 拦截审计新增 `sessionId` 字段，便于区分不同会话的命中；
-- 扫描前先剔除占位符形态的文本、拦截类别标签改写，消除两处「自我命中」误报；
-- 新增 `/api/privacy-guard/policy` 路由；客户端 UI 需重启 DSH 才加载新代码。
-
-## 升级到 0.2.0 的变化
-
-- 移除独立控制台（`http://127.0.0.1:8791/`、`ui-server.mjs`、`ui/index.html`、`bin/privacy-guard-ui.mjs`）；
-- 配置项 `uiEnabled` / `uiPort` 已删除，旧配置里残留会被忽略；
-- 客户端 UI 改为 `lib/client.js` 里的设置页：**替换插件包后需要重启 DSH** 才会加载新的客户端代码（客户端模块不热更）。
+### 更早
+- v0.3.5：「关闭守卫」同时停 privmask 引擎；
+- v0.3.4：移除 New Session 行的策略 chip，新增渗透测试 / 代理审计 / 逆向分析三个预设；
+- v0.3.1：内置命名预设 + 按会话覆盖；
+- v0.3.0：预设与策略文件（`~/.dsh/privacy-guard.policy.json`）；
+- v0.2.0：移除独立控制台，配置改到设置页客户端 UI。
 
 ## 边界
 

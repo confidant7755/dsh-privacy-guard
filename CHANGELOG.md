@@ -1,5 +1,9 @@
 # 更新日志
 
+## v0.5.2
+
+- 文档：README 去掉过时的「升级到 0.3.x / 0.2.0 的变化」五节，改为按版本归纳的「版本变化」；Host 接口表补上 `/update` 与 `/update/apply` 两条路由。
+
 ## v0.5.1
 
 - 修复：`checkUpdate()` 没有把 `assetUrl` 放进返回值，插件里的「更新到 vX.Y.Z」实际拿到 `undefined` 地址，下载必然失败（curl 报 `(52) Empty reply from server`）。现在检查结果带 `assetUrl` / `assetName`，下载前还会校验地址形态。
