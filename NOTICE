@@ -1,0 +1,10 @@
+dsh-privacy-guard
+=================
+
+内置脱敏引擎 vendor/privmask 来自 dsh-privmask 0.2.51（MIT License）。
+作者：JunyuZhan
+源码：https://github.com/JunyuZhan/dsh-privmask
+许可证全文见 vendor/privmask/LICENSE。
+
+vendored 目录仅做「随包分发、与原包解耦」用途；上游更新时可用
+`cp -R /path/to/dsh-privmask/lib vendor/privmask/` 同步。

@@ -1,0 +1,39 @@
+# dsh-privacy-guard bundle patch：把统一隐私守卫挂载进 profile 层栈。
+# 由 package.json 的 dsh.bundle.patch 声明；用户在 Settings → 插件 里的开关
+# （= profile 的 dsh.profile.bundles 是否包含 dsh-privacy-guard）决定它是否加载。
+# 开关关 = 本文件整层不生效 = 插件不加载；开关开 = 按下面的 config 加载。
+#
+# portable：本安装包已移除原机器的 macOS 绝对路径（fileTextScript / ocrCommand / auditLog），
+# 这三项由 index.js 的 DEFAULT_CONFIG 在运行时按当前机器推导：
+#   ocrCommand  = %USERPROFILE%\.ocr-tool\bin\ocr-vision.ps1
+#   auditLog    = $DSH_HOME\privacy-guard.jsonl
+#   fileTextScript = <插件目录>\tools\file-text.py
+- insert:
+    - id: privacy-guard
+      name: dsh-privacy-guard
+      config:
+        enabled: true
+        mode: shadow
+        blockOn:
+          - private-key
+          - aws-akid
+          - openai-sk
+          - github-token
+          - google-api-key
+          - slack-token
+          - password-assign
+          - db-url-with-password
+        blockOnPaths: false
+        imageMode: smart
+        fileMode: smart
+        # 本机 python 指向 2.7，file-text.py 需要 Python 3；python3 解析到 C:\Python310\python3.exe
+        fileTextCommand: python3
+        privmask:
+          enabled: true
+          failClosed: false
+          redactPaths: false
+          redactCaseNumbers: true
+          nonTextPolicy: allow
+          allowRawMedia: true
+          egressAudit: true
+          logRedactions: true

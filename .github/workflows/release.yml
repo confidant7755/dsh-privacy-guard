@@ -1,0 +1,35 @@
+name: release
+
+# 推 tag（v0.4.0 这种）就自动打包并把 tgz 挂到 Release 上，
+# 插件设置页「检查更新」读的就是这里产出的 latest release。
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: 打包
+        run: npm pack
+
+      - name: 创建 Release 并上传 tgz
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          TAG="${GITHUB_REF_NAME}"
+          gh release create "$TAG" ./*.tgz \
+            --title "$TAG" \
+            --generate-notes \
+            --verify-tag

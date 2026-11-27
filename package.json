@@ -1,0 +1,68 @@
+{
+  "name": "dsh-privacy-guard",
+  "version": "0.4.1",
+  "description": "DSH 统一隐私守卫：图片本地 OCR、凭据出站审计/拦截、内置 privmask 脱敏引擎；配置界面在 DSH 设置 → 隐私守卫；内置命名预设（含渗透测试/代理审计/逆向分析）+ 按会话覆盖；支持从 GitHub Releases 检查更新并一键升级。",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json",
+    "./client": "./lib/client.js"
+  },
+  "files": [
+    "index.js",
+    "lib",
+    "tools",
+    "vendor",
+    "cordis.patch.yml",
+    "NOTICE",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/confidant7755/dsh-privacy-guard.git"
+  },
+  "homepage": "https://github.com/confidant7755/dsh-privacy-guard#readme",
+  "bugs": {
+    "url": "https://github.com/confidant7755/dsh-privacy-guard/issues"
+  },
+  "scripts": {
+    "pack": "node scripts/publish.mjs --pack-only",
+    "publish": "node scripts/publish.mjs",
+    "release": "node scripts/publish.mjs --release patch",
+    "release:git": "node scripts/release.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-slots"
+      ]
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.0.1"
+  },
+  "dependencies": {
+    "@deepseek-ai/schemastery": "^3.18.1"
+  },
+  "license": "MIT",
+  "keywords": [
+    "dsh",
+    "plugin",
+    "privacy",
+    "ocr",
+    "redaction",
+    "pii",
+    "deepseek-harness",
+    "cordis"
+  ]
+}

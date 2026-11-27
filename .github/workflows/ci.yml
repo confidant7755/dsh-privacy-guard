@@ -1,0 +1,26 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: 语法检查
+        run: |
+          set -euo pipefail
+          for f in index.js lib/*.mjs lib/client.js scripts/*.mjs; do
+            node --check "$f"
+          done
+
+      - name: 打包产物检查（不发布）
+        run: npm pack --dry-run
