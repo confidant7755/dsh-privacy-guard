@@ -295,6 +295,15 @@ const main = async () => {
     writeFileSync(PKG_FILE, raw, 'utf8');
     pkg.version = version;
     console.log('版本号 → ' + version);
+    // 没有写 CHANGELOG 条目时自动补一条，保证 Release 说明不为空
+    if (!changelogFor(version)) {
+      const head = '# 更新日志\n';
+      const text = readFileSync(join(ROOT, 'CHANGELOG.md'), 'utf8');
+      const stub = '## v' + version + '\n\n- ' + (flag('--note') || '同步更新') + '\n\n';
+      const rest = (text.startsWith(head) ? text.slice(head.length) : text).replace(/^\n+/, '');
+      writeFileSync(join(ROOT, 'CHANGELOG.md'), (text.startsWith(head) ? head + '\n' : '') + stub + rest, 'utf8');
+      console.log('CHANGELOG 补了 v' + version + ' 的条目');
+    }
   }
 
   const { commitSha } = await syncTree(releaseKind !== undefined ? 'chore(release): v' + version : 'sync: ' + new Date().toISOString().slice(0, 16));
