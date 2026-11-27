@@ -167,6 +167,13 @@ token 按 `GITHUB_TOKEN` → `GH_TOKEN` → `--token` → `~/.dsh/github-token` 
 classic PAT 至少勾 `repo`；要推 `.github/workflows/**` 还必须勾 `workflow`，否则 Git Data API 会返回 404。
 首次运行会自动建仓库（需要 Administration 权限）。
 
+不想开终端时用仓库里的两个批处理（Windows）：
+
+- `sync-to-github.cmd`：只同步当前代码，不动版本号、不发 Release；
+- `release-new-version.cmd`：交互式升版本并发版（回车＝patch）。
+
+两个脚本都只需要 `~/.dsh/github-token` 存在，不会再向你索要 token。
+
 ### 网络受限（需要代理）
 
 国内常见情况是 `api.github.com` 直通、`github.com` 与资产域名被墙，表现为「检查更新能拿到版本号，但一更新就卡住/失败」。给下载配代理即可：
